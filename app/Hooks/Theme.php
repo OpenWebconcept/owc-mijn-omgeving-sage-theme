@@ -71,6 +71,7 @@ class Theme extends \Yard\Brave\Hooks\Theme
 			'window.theme = Object.assign({}, window.theme || {}, ' . wp_json_encode([
 				'is_deepl_enabled' => $this->isDeepLEnabled(),
 				'is_tolkie_enabled' => '' !== (string) config('components.tolkie.token', ''),
+				'is_fontawesome_enabled' => '' !== trim((string) config('app.fontawesome.url', '')),
 				'a11y_toolbar' => config('theme.a11y_toolbar', []),
 			], JSON_UNESCAPED_UNICODE) . ');'
 		);

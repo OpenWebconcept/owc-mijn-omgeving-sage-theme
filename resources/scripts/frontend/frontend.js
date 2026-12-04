@@ -32,6 +32,7 @@ window.addEventListener( 'DOMContentLoaded', () => {
 	A11yCookieYes.getInstance();
 	new A11yCards();
 	new A11yMobileMenu();
+	const hasFontawesome = window.theme?.is_fontawesome_enabled ?? false;
 	new A11yToolbar( '.js-a11y-toolbar', {
 		showContrastButton:
 			window.theme?.a11y_toolbar?.show_contrast_button ?? false,
@@ -46,9 +47,10 @@ window.addEventListener( 'DOMContentLoaded', () => {
 			/* Unlike the others, this one only accepts a class; it is masked in CSS. */
 			toggleIcon: 'a11y-toolbar__toggle-icon',
 			readSpeakerIcon: iconVolume,
-			textSizeIcon: iconTextSize,
-			contrastIcon: iconContrast,
-			printIcon: iconPrinter,
+			/* Same Font Awesome icons as the municipalities' main sites; the SVGs are the fallback without a kit. */
+			textSizeIcon: hasFontawesome ? 'fa-light fa-text-height' : iconTextSize,
+			contrastIcon: hasFontawesome ? 'fa-light fa-circle-half-stroke' : iconContrast,
+			printIcon: hasFontawesome ? 'fa-light fa-print' : iconPrinter,
 			openDyslexicIcon: iconBook,
 		},
 	} ).init();
