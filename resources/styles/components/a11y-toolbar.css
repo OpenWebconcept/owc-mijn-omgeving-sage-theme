@@ -8,6 +8,10 @@
 	}
 }
 
+.a11y-toolbar__button-text-after {
+	font-weight: var( --a11y-toolbar-label-font-weight );
+}
+
 .a11y-toolbar__toggle-icon {
 	@apply icon;
 	--icon: var( --icon-accessibility );

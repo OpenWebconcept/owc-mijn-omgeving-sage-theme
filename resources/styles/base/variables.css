@@ -85,6 +85,9 @@
 	/* Site logo */
 	--logo-height: 40px;
 
+	/* A11y toolbar */
+	--a11y-toolbar-label-font-weight: var( --body-font-weight );
+
 	/* Navigation */
 	--nav-bar-height: 90px;
 	--nav-bar-shadow: none;
