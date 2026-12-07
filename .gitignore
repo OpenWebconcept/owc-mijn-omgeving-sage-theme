@@ -5,3 +5,4 @@ npm-debug.log
 storage/certificates
 storage/logs/*.log
 public
+storage/provision/sql/*.sql

@@ -17,15 +17,25 @@ class BackButton
 
 		$backButton = new BackButtonComponent();
 
-		if (isset($attributes['align'])) {
-			$backButton->align = 'align' . $attributes['align'];
+		if (isset($attributes['align']) && is_string($attributes['align'])) {
+			$backButton->align = $this->sanitizeClasses('align' . $attributes['align']);
 		}
 
-		if (isset($attributes['className'])) {
-			$backButton->className = $attributes['className'];
+		if (isset($attributes['className']) && is_string($attributes['className'])) {
+			$backButton->className = $this->sanitizeClasses($attributes['className']);
 		}
 
 		return Blade::renderComponent($backButton);
+	}
+
+	/**
+	 * Block attributes are stored in post content and printed inside a class attribute.
+	 */
+	private function sanitizeClasses(string $classes): string
+	{
+		$classes = array_map('sanitize_html_class', preg_split('/\s+/', $classes, -1, PREG_SPLIT_NO_EMPTY) ?: []);
+
+		return implode(' ', array_filter($classes));
 	}
 
 	private function postDoesNotHaveParent(): bool
