@@ -173,37 +173,11 @@ owc-mijn-omgeving/
 │   │   └── frontend/  # Front-end scripts
 │   ├── styles/        # CSS source (Tailwind CSS 4)
 │   └── views/         # Blade templates
-├── storage/
-│   └── provision/
-│       └── sql/       # Example database export (see "Example database" below)
 ├── composer.json
 ├── functions.php
 ├── style.css          # WordPress theme header
 └── theme.json         # WordPress theme.json
 ```
-
-### Example database
-
-`storage/provision/sql/owc-mijn-omgeving.sql` is a MySQL dump of a working local installation with demo content pre-configured. Import it to get a ready-to-use environment without manual setup:
-
-```bash
-wp db import web/app/themes/owc-mijn-omgeving/storage/provision/sql/owc-mijn-omgeving.sql
-```
-
-After importing, run a search-replace to update the site URL to your local domain:
-
-```bash
-wp search-replace 'https://brave.local' 'https://your-domain.local' --all-tables
-```
-
-After importing, log in to the WordPress admin with the demo account:
-
-| Field    | Value                    |
-| -------- | ------------------------ |
-| Username | `owcdemo`                |
-| Password | `8DDfzhXcYwqe!e^IbwWlwUIJ` |
-
-> **Note:** This dump is intended for local development only. Never import it into a staging or production environment.
 
 ### Adding PHP classes
 
