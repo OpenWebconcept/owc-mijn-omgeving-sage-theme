@@ -58,6 +58,7 @@ return [
 				'copy_posts',
 				'yard_edit_privacy_policy',
 				'edit_emergency_notification',
+				'gfamp_book_on_behalf',
 			],
 			'post_type_caps' => [
 				'post',
