@@ -7,11 +7,6 @@ namespace OWC\MijnOmgeving\Hooks;
 use Yard\Brave\Hooks\Plugin;
 use Yard\Hook\Filter;
 
-/**
- * Serves the PDF templates in resources/gravity-pdf straight from the theme,
- * so they never have to be uploaded through the Template Manager. A template
- * with the same ID in uploads/PDF_EXTENDED_TEMPLATES still takes precedence.
- */
 #[Plugin('gravity-pdf/pdf.php')]
 class GravityPdf
 {
@@ -41,14 +36,10 @@ class GravityPdf
 		return $paths;
 	}
 
-	/**
-	 * Only replaces Gravity PDF's factory default, so a default chosen in
-	 * Forms > Settings > PDF keeps winning.
-	 */
 	#[Filter('gfpdf_get_option_default_template')]
-	public function defaultTemplate(mixed $template): mixed
+	public function defaultTemplate(): string
 	{
-		return 'zadani' === $template ? self::DEFAULT_TEMPLATE : $template;
+		return self::DEFAULT_TEMPLATE;
 	}
 
 	private function path(string $file): string
