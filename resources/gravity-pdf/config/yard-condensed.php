@@ -13,7 +13,8 @@ use GFPDF\Helper\Helper_Interface_Config;
  * The configuration class name must match the template file name (yard-condensed.php)
  * with hyphens replaced by underscores and each word in sentence case → Yard_Condensed.
  *
- * This template uses hardcoded condensed defaults, so no core fields are exposed.
+ * This template uses hardcoded condensed defaults. Only the header and footer
+ * core fields are exposed.
  */
 
 /* Exit if accessed directly */
@@ -31,7 +32,12 @@ class Yard_Condensed extends Helper_Abstract_Config_Settings implements Helper_I
 	public function configuration()
 	{
 		return [
-			'core' => [],
+			'core' => [
+				'header' => true,
+				'first_header' => true,
+				'footer' => true,
+				'first_footer' => true,
+			],
 			'fields' => [
 				'yard_condensed_extra_rows' => [
 					'id' => 'yard_condensed_extra_rows',
