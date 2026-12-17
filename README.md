@@ -166,6 +166,7 @@ owc-mijn-omgeving/
 │   └── build/         # Compiled assets
 ├── resources/
 │   ├── fonts/
+│   ├── gravity-pdf/   # Gravity PDF templates, served from the theme
 │   ├── images/
 │   ├── scripts/
 │   │   ├── blocks/    # Gutenberg block scripts

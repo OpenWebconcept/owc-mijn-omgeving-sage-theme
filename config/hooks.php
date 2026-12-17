@@ -20,6 +20,7 @@ return [
 	'crosspost' => null,
 	'error-handling' => null,
 	'facetwp' => null,
+	'gravity-pdf' => \OWC\MijnOmgeving\Hooks\GravityPdf::class,
 	'kcc' => null,
 	'mijn-services' => \OWC\MijnOmgeving\Hooks\MijnServices::class,
 	'openid-connect' => null,
