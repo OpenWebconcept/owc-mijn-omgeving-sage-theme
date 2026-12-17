@@ -20,7 +20,10 @@ template in Forms → Settings → PDF is still Gravity PDF's own default (Zadan
 
 - The active theme's `resources/images/logo.png` (or `logo.svg`) is printed at
   45px high above the table, if present. A child theme without a logo falls
-  back to the parent theme's logo.
+  back to the parent theme's logo. The logo is left out when the PDF has its
+  own header or first page header.
+- Header and footer (also for the first page) can be set per PDF on the
+  Template tab.
 - Fields (including section headers) with the `exclude` CSS class are left out.
 - Section headers with no value rows under them are dropped, so intro sections
   holding only HTML blocks never show up empty.

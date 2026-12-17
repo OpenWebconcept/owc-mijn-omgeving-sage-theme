@@ -43,7 +43,11 @@ $skip_types = [ 'page', 'captcha', 'html', 'password' ];
  * fetch it over HTTP, which fails behind basic auth / self-signed certs.
  */
 $logo_path = '';
-foreach ([ 'png', 'svg' ] as $logo_extension) {
+
+/* A PDF with its own header on the first page brings its own logo */
+$logo_extensions = '' === trim(($settings['first_header'] ?? '') . ($settings['header'] ?? '')) ? [ 'png', 'svg' ] : [];
+
+foreach ($logo_extensions as $logo_extension) {
 	$candidate = get_theme_file_path('/resources/images/logo.' . $logo_extension);
 
 	if (is_readable($candidate)) {
