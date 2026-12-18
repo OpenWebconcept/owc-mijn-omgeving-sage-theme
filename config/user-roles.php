@@ -58,6 +58,7 @@ return [
 				'copy_posts',
 				'yard_edit_privacy_policy',
 				'edit_emergency_notification',
+				'gravityforms_pronamic_pay',
 			],
 			'post_type_caps' => [
 				'post',
