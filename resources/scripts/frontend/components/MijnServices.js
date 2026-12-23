@@ -1,14 +1,29 @@
 export default () => {
 	const init = () => {
-		setDocumentTitle();
+		document.addEventListener( 'owcms:content-loaded', ( event ) => {
+			const { title } = event.detail;
+
+			if ( ! title ) {
+				return;
+			}
+
+			setDocumentTitle( title );
+			setBreadcrumbTitle( title );
+		} );
 	};
 
-	const setDocumentTitle = () => {
-		document.addEventListener( 'owcms:content-loaded', ( event ) => {
-			if ( event.detail.title ) {
-				document.title = event.detail.title;
-			}
-		} );
+	const setDocumentTitle = ( title ) => {
+		document.title = title;
+	};
+
+	const setBreadcrumbTitle = ( title ) => {
+		const crumb = document.querySelector(
+			'.breadcrumbs-wrapper [aria-current="page"] [itemprop="name"]'
+		);
+
+		if ( crumb ) {
+			crumb.textContent = title;
+		}
 	};
 
 	init();
