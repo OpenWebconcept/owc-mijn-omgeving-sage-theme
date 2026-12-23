@@ -185,4 +185,7 @@
 
 	/* Sidebar menu main layout */
 	--layout-sidebar-menu-main-padding-y: --spacing( 6 );
+
+	/* OWC Mijn Services */
+	--zaken-loader-color: var( --color-primary );
 }
