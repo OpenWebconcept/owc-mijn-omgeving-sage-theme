@@ -16,6 +16,7 @@ import A11yToolbar from '@yardinternet/a11y-toolbar';
 /**
  * Internal dependencies
  */
+import MijnServices from './components/MijnServices';
 import NavigationSpinner from './components/NavigationSpinner';
 import Openkaarten from './components/Openkaarten';
 
@@ -48,8 +49,12 @@ window.addEventListener( 'DOMContentLoaded', () => {
 			toggleIcon: 'a11y-toolbar__toggle-icon',
 			readSpeakerIcon: iconVolume,
 			/* Same Font Awesome icons as the municipalities' main sites; the SVGs are the fallback without a kit. */
-			textSizeIcon: hasFontawesome ? 'fa-light fa-text-height' : iconTextSize,
-			contrastIcon: hasFontawesome ? 'fa-light fa-circle-half-stroke' : iconContrast,
+			textSizeIcon: hasFontawesome
+				? 'fa-light fa-text-height'
+				: iconTextSize,
+			contrastIcon: hasFontawesome
+				? 'fa-light fa-circle-half-stroke'
+				: iconContrast,
 			printIcon: hasFontawesome ? 'fa-light fa-print' : iconPrinter,
 			openDyslexicIcon: iconBook,
 		},
@@ -62,4 +67,5 @@ window.addEventListener( 'DOMContentLoaded', () => {
 
 	NavigationSpinner();
 	Openkaarten();
+	MijnServices();
 } );
